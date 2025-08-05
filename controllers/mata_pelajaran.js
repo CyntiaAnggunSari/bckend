@@ -11,14 +11,14 @@ exports.getMatapelajaran = (fastify) => async (request, reply) => {
   if (result.length > 0) {
     return reply.code(200).send({
       statusCode: 200,
-      message: "Sukses mendapatkan data matapelajaran",
+      message: "Sukses mendapatkan data matapelajaran guru",
       data: result,
     });
   }
 
   return reply.code(200).send({
     statusCode: 200,
-    message: "Tidak mendapatkan data matapelajaran",
+    message: "Tidak mendapatkan data matapelajaran guru",
     data: [],
   });
 };
@@ -46,7 +46,7 @@ exports.addMatapelajaran = (fastify) => async (request, reply) => {
     if (result.affectedRows && result.affectedRows > 0) {
       return reply.code(201).send({
         statusCode: 201,
-        message: "Sukses menambahkan matapelajaran",
+        message: "Sukses menambahkan matapelajaran guru",
         data: {
           kelasId: result.insertId,
         },
@@ -54,7 +54,7 @@ exports.addMatapelajaran = (fastify) => async (request, reply) => {
     }
     return reply.code(200).send({
       statusCode: 500,
-      message: "Gagal menambahkan matapelajaran",
+      message: "Gagal menambahkan matapelajaran guru",
     });
   }
 
@@ -78,7 +78,7 @@ exports.updateMatapelajaran = (fastify) => async (request, reply) => {
   if (result.affectedRows && result.affectedRows > 0) {
     return reply.code(200).send({
       statusCode: 200,
-      message: "Sukses mengupdate data siswa",
+      message: "Sukses mengupdate data mata pelajaran guru",
       data: [
         {
           nama_mp,
@@ -235,14 +235,14 @@ exports.deleteMatapelajaran = (fastify) => async (request, reply) => {
   if (result.affectedRows && result.affectedRows > 0) {
     return reply.code(200).send({
       statusCode: 200,
-      message: "Kelas berhasil dihapus",
+      message: "Mata pelajaran guru berhasil dihapus",
     });
   }
 
   // ✅ TAMBAHKAN response jika tidak berhasil
   return reply.code(404).send({
     statusCode: 404,
-    message: "Kelas tidak ditemukan atau gagal dihapus",
+    message: "Mata Pelajaran Guru tidak ditemukan atau gagal dihapus",
   });
 };
 
@@ -332,14 +332,14 @@ exports.listMapel = (fastify) => async (request, reply) => {
   if (result.length > 0) {
     return reply.code(200).send({
       statusCode: 200,
-      message: "Sukses mengambil list guru",
+      message: "Sukses mengambil list matapelajaran",
       data: result,
     });
   }
 
   return reply.code(200).send({
     statusCode: 200,
-    message: "List guru tidak ditemukan",
+    message: "List matapelajaran tidak ditemukan",
     data: [],
   });
 };
@@ -382,7 +382,7 @@ exports.addMapel = (fastify) => async (request, reply) => {
   if (result.affectedRows && result.affectedRows > 0) {
     return reply.code(201).send({
       statusCode: 201,
-      message: "Sukses menambahkan kelas",
+      message: "Sukses menambahkan mata pelajaran",
       data: {
         kelasId: result.insertId,
       },
@@ -390,7 +390,7 @@ exports.addMapel = (fastify) => async (request, reply) => {
   }
   return reply.code(200).send({
     statusCode: 500,
-    message: "Gagal menambahkan kelas",
+    message: "Gagal menambahkan mata pelajaran",
   });
 };
 
@@ -406,14 +406,14 @@ exports.getDetailMapel = (fastify) => async (request, reply) => {
   if (result.length > 0) {
     return reply.code(200).send({
       statusCode: 200,
-      message: "Sukses mengambil data pengumuman",
+      message: "Sukses mengambil data Mata Pelajaran",
       data: result[0],
     });
   }
 
   return reply.code(200).send({
     statusCode: 500,
-    message: "Gagal mengambil data pengumuman",
+    message: "Gagal mengambil data Mata Pelajaran",
   });
 };
 
